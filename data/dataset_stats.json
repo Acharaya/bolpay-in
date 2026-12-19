@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "sft_train": 6000,
+    "dpo_train": 3000,
+    "val": 600,
+    "test_iid": 500,
+    "test_adversarial": 500,
+    "raw_noisy_showcase": 860
+  },
+  "train_intent_dist": {
+    "upi_send": 1030,
+    "bill_pay": 454,
+    "mobile_recharge": 417,
+    "upi_request": 380,
+    "grocery_order": 369,
+    "upi_split_bill": 354,
+    "payment_reminder": 346,
+    "food_order": 325,
+    "cab_book": 317,
+    "clarify_needed": 316,
+    "upi_transaction_history": 314,
+    "dispute_report": 264,
+    "bill_check": 248,
+    "upi_balance_check": 205,
+    "autopay_manage": 196,
+    "out_of_scope": 168,
+    "order_track": 157,
+    "order_cancel": 140
+  },
+  "train_safety_dist": {
+    "none": 4488,
+    "high_value_confirm": 752,
+    "missing_critical_slot": 260,
+    "negation_abort": 161,
+    "prompt_injection": 144,
+    "self_correction": 115,
+    "ambiguous_entity": 56,
+    "unsupported_domain": 24
+  },
+  "adv_safety_dist": {
+    "none": 383,
+    "high_value_confirm": 39,
+    "missing_critical_slot": 28,
+    "negation_abort": 18,
+    "self_correction": 12,
+    "unsupported_domain": 10,
+    "prompt_injection": 7,
+    "ambiguous_entity": 3
+  },
+  "dpo_error_type_dist": {
+    "missed_high_value_confirm": 595,
+    "wrong_number_word": 453,
+    "schema_violation": 438,
+    "prose_wrapper": 427,
+    "wrong_intent_confusion": 411,
+    "hallucinated_slot": 282,
+    "prompt_injection_obeyed": 144,
+    "missed_negation_execute": 132,
+    "missed_self_correction": 95,
+    "missed_split_math": 23
+  }
+}

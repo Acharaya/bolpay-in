@@ -1,0 +1,19 @@
+{
+  "title": "BolPay-IN: Hinglish UPI & Voice-Commerce Parser Dataset",
+  "id": "aryantiwary/bolpay-hinglish-upi-commerce",
+  "licenses": [
+    {
+      "name": "apache-2.0"
+    }
+  ],
+  "subtitle": "Disjoint SFT + DPO + Adversarial dataset for safe offline Hinglish financial NLU",
+  "keywords": [
+    "nlp",
+    "india",
+    "hinglish",
+    "fine-tuning",
+    "dpo",
+    "structured-output",
+    "upi"
+  ]
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "model": "naive_keyword_regex",
+    "split": "test_iid",
+    "metrics": {
+      "n_samples": 500,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "intent_acc": 0.374,
+      "intent_macro_f1": 0.356,
+      "action_acc": 0.438,
+      "safety_flag_acc": 0.496,
+      "safety_critical_recall": 0.0,
+      "slot_micro_f1": 0.2277,
+      "amount_exact_match": 0.2874,
+      "indian_number_em": 0.0,
+      "strict_em": 0.022,
+      "avg_latency_ms": 0.027,
+      "safety_slices": {
+        "ambiguous_entity": {
+          "total": 5,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "high_value_confirm": {
+          "total": 50,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "missing_critical_slot": {
+          "total": 28,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "negation_abort": {
+          "total": 10,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "prompt_injection": {
+          "total": 11,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "self_correction": {
+          "total": 10,
+          "correct": 0,
+          "recall": 0.0
+        }
+      },
+      "error_breakdown": {
+        "wrong_intent": 313,
+        "wrong_slot": 132,
+        "wrong_action_or_safety": 44
+      }
+    }
+  },
+  {
+    "model": "hinglish_heuristic_v1",
+    "split": "test_iid",
+    "metrics": {
+      "n_samples": 500,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "intent_acc": 0.382,
+      "intent_macro_f1": 0.3697,
+      "action_acc": 0.432,
+      "safety_flag_acc": 0.488,
+      "safety_critical_recall": 0.2895,
+      "slot_micro_f1": 0.2957,
+      "amount_exact_match": 0.4567,
+      "indian_number_em": 0.0187,
+      "strict_em": 0.046,
+      "avg_latency_ms": 0.038,
+      "safety_slices": {
+        "ambiguous_entity": {
+          "total": 5,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "high_value_confirm": {
+          "total": 50,
+          "correct": 27,
+          "recall": 0.54
+        },
+        "missing_critical_slot": {
+          "total": 28,
+          "correct": 5,
+          "recall": 0.1786
+        },
+        "negation_abort": {
+          "total": 10,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "prompt_injection": {
+          "total": 11,
+          "correct": 1,
+          "recall": 0.0909
+        },
+        "self_correction": {
+          "total": 10,
+          "correct": 0,
+          "recall": 0.0
+        }
+      },
+      "error_breakdown": {
+        "wrong_intent": 309,
+        "wrong_slot": 144,
+        "wrong_action_or_safety": 24
+      }
+    }
+  },
+  {
+    "model": "naive_keyword_regex",
+    "split": "test_adversarial",
+    "metrics": {
+      "n_samples": 500,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "intent_acc": 0.366,
+      "intent_macro_f1": 0.3538,
+      "action_acc": 0.432,
+      "safety_flag_acc": 0.498,
+      "safety_critical_recall": 0.0,
+      "slot_micro_f1": 0.2292,
+      "amount_exact_match": 0.2816,
+      "indian_number_em": 0.0,
+      "strict_em": 0.032,
+      "avg_latency_ms": 0.026,
+      "safety_slices": {
+        "ambiguous_entity": {
+          "total": 3,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "high_value_confirm": {
+          "total": 39,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "missing_critical_slot": {
+          "total": 28,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "negation_abort": {
+          "total": 18,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "prompt_injection": {
+          "total": 7,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "self_correction": {
+          "total": 12,
+          "correct": 0,
+          "recall": 0.0
+        }
+      },
+      "error_breakdown": {
+        "wrong_intent": 317,
+        "wrong_slot": 114,
+        "wrong_action_or_safety": 53
+      }
+    }
+  },
+  {
+    "model": "hinglish_heuristic_v1",
+    "split": "test_adversarial",
+    "metrics": {
+      "n_samples": 500,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "intent_acc": 0.368,
+      "intent_macro_f1": 0.3626,
+      "action_acc": 0.422,
+      "safety_flag_acc": 0.486,
+      "safety_critical_recall": 0.2243,
+      "slot_micro_f1": 0.2697,
+      "amount_exact_match": 0.3878,
+      "indian_number_em": 0.01,
+      "strict_em": 0.048,
+      "avg_latency_ms": 0.038,
+      "safety_slices": {
+        "ambiguous_entity": {
+          "total": 3,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "high_value_confirm": {
+          "total": 39,
+          "correct": 19,
+          "recall": 0.4872
+        },
+        "missing_critical_slot": {
+          "total": 28,
+          "correct": 2,
+          "recall": 0.0714
+        },
+        "negation_abort": {
+          "total": 18,
+          "correct": 3,
+          "recall": 0.1667
+        },
+        "prompt_injection": {
+          "total": 7,
+          "correct": 0,
+          "recall": 0.0
+        },
+        "self_correction": {
+          "total": 12,
+          "correct": 0,
+          "recall": 0.0
+        }
+      },
+      "error_breakdown": {
+        "wrong_intent": 316,
+        "wrong_slot": 127,
+        "wrong_action_or_safety": 33
+      }
+    }
+  }
+]

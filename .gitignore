@@ -1,0 +1,19 @@
+# Secrets & credentials
+.env
+*.env
+kaggle.json
+
+# Large model checkpoints & staging bundles
+artifacts/
+*.tgz
+*.tar.gz
+*.safetensors
+*.bin
+*.pt
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
