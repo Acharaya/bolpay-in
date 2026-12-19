@@ -1,0 +1,58 @@
+[
+  {
+    "model": "naive_regex (n=500)",
+    "split": "test_adversarial",
+    "metrics": {
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "intent_macro_f1": 0.354,
+      "slot_micro_f1": 0.229,
+      "amount_exact_match": 0.282,
+      "safety_critical_recall": 0.0,
+      "strict_em": 0.032,
+      "avg_latency_ms": 0.05
+    }
+  },
+  {
+    "model": "hinglish_heur (n=500)",
+    "split": "test_adversarial",
+    "metrics": {
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "intent_macro_f1": 0.363,
+      "slot_micro_f1": 0.27,
+      "amount_exact_match": 0.388,
+      "safety_critical_recall": 0.224,
+      "strict_em": 0.048,
+      "avg_latency_ms": 0.1
+    }
+  },
+  {
+    "model": "Qwen3.5-4B stock (n=100)",
+    "split": "test_adversarial",
+    "metrics": {
+      "json_valid_rate": 0.0,
+      "schema_valid_rate": 0.0,
+      "intent_macro_f1": 0.0,
+      "slot_micro_f1": 0.0,
+      "amount_exact_match": 0.0,
+      "safety_critical_recall": 0.0,
+      "strict_em": 0.0,
+      "avg_latency_ms": 2159.2
+    }
+  },
+  {
+    "model": "BolPay-IN SFT (n=200)",
+    "split": "test_adversarial",
+    "metrics": {
+      "json_valid_rate": 0.995,
+      "schema_valid_rate": 0.89,
+      "intent_macro_f1": 0.742,
+      "slot_micro_f1": 0.858,
+      "amount_exact_match": 0.916,
+      "safety_critical_recall": 0.778,
+      "strict_em": 0.56,
+      "avg_latency_ms": 670.3
+    }
+  }
+]

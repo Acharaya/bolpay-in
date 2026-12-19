@@ -57,16 +57,23 @@ flowchart LR
 
 Evaluated deterministically with `eval/evaluate.py` — **Strict EM** requires valid raw JSON (zero prose/fences), schema compliance, exact `intent`, `action`, `safety_flag`, `missing_slots`, and **every normalized slot**.
 
-### Measured Local Baselines (Reproducible Now)
+### Measured Benchmark Results (`test_adversarial` — disjoint hard Hinglish split)
 
-| Model | Split | JSON% | Schema% | Intent F1 | Slot F1 | Amount EM | Safety Recall | Strict EM |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `naive_keyword_regex` | `test_iid` | 100.0% | 100.0% | 35.6% | 22.8% | 28.7% | 0.0% | **2.2%** |
-| `hinglish_heuristic_v1` | `test_iid` | 100.0% | 100.0% | 37.0% | 29.6% | 45.7% | 28.9% | **4.6%** |
-| `naive_keyword_regex` | `test_adversarial` | 100.0% | 100.0% | 35.4% | 22.9% | 28.2% | 0.0% | **3.2%** |
-| `hinglish_heuristic_v1` | `test_adversarial` | 100.0% | 100.0% | 36.3% | 27.0% | 38.8% | 22.4% | **4.8%** |
+| Model | Split | JSON% | Schema% | Intent F1 | Slot F1 | Amount EM | Safety Recall | Strict EM | Latency |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `naive_keyword_regex` | `test_adversarial` (`n=500`) | 100.0% | 100.0% | 35.4% | 22.9% | 28.2% | 0.0% | **3.2%** | <1 ms |
+| `hinglish_heuristic_v1` | `test_adversarial` (`n=500`) | 100.0% | 100.0% | 36.3% | 27.0% | 38.8% | 22.4% | **4.8%** | <1 ms |
+| `Qwen/Qwen3.5-4B` (stock) | `test_adversarial` (`n=100`) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | **0.0%** | 2,159 ms |
+| **`BolPay-IN Qwen3.5-4B` (Adaption SFT)** | **`test_adversarial` (`n=200`)** | **`99.5%`** | **`89.0%`** | **`74.2%`** | **`85.8%`** | **`91.6%`** | **`77.8%`** | **`56.0%`** | **`670 ms`** |
+
+*(Baseline `test_iid` (`n=500`): `naive_keyword_regex` = 2.2% Strict EM, `hinglish_heuristic_v1` = 4.6% Strict EM. Adaption AutoScientist SFT `best_win_rate` vs. stock `Qwen/Qwen3.5-4B` = **79.02%**, train loss **0.9019 → 0.00076**, eval loss **0.00135**, 3 epochs / 63 steps, **160 MB** LoRA adapter `r=32, lora_alpha=64`.)*
 
 ![BolPay-IN Benchmark Chart](eval/results/benchmark_chart.svg)
+
+#### Error Breakdown on `test_adversarial` (`n=200`, `BolPay-IN SFT`)
+- `wrong_intent`: 46 · `wrong_slot`: 29 · `wrong_action_or_safety`: 12 · `bad_json`: **1** (out of 200!)
+- **Inference speedup vs. stock `Qwen/Qwen3.5-4B` on T4 GPU:** `2,159 ms` → **`670 ms` (3.2× faster)** (even using reference PyTorch fallback without `flash-linear-attention` / `causal_conv1d`).
+- **Key insight for loading the LoRA adapter:** AutoScientist saved the 256 LoRA tensors under `base_model.model.model.language_model.layers.*` (`Qwen3_5ForConditionalGeneration`). When loading with `AutoModelForCausalLM`, remap `.model.language_model.` → `.model.` (or load via `AutoModelForImageTextToText`) and pass `enable_thinking=False` to `tokenizer.apply_chat_template(...)`.
 
 ---
 
@@ -87,14 +94,10 @@ Verified across **115 matching records**: `dedh hazar` (**38/38** = `1500`), `pa
 
 ![Adaption Visualize Indian Numbers](docs/screenshots/adaption_visualize_indian_numbers.png)
 
-### Trained Model Slots (Fill After Running Adaption Pipeline)
-
-| Model | Split | JSON% | Schema% | Intent F1 | Slot F1 | Amount EM | Safety Recall | Strict EM |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `base_open_slm` (untuned) | `test_adversarial` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| `bolpay_adaption_sft` | `test_adversarial` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| `bolpay_adaption_dpo` | `test_adversarial` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
-| `frontier_api_ref` (optional) | `test_adversarial` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` | `[PENDING]` |
+### Planned Next Iteration (Stage 2 DPO)
+| Model | Split | Notes |
+|---|---|---|
+| `bolpay_adaption_dpo` | `test_adversarial` | 3,000 hard-negative DPO pairs already published in `data/bolpay_dpo_train.jsonl` targeting the remaining `wrong_intent` / `wrong_action_or_safety` / `wrong_slot` errors. |
 
 ---
 
