@@ -46,7 +46,7 @@ def build_bundle(username: str, slug: str) -> Path:
             shutil.copy2(src, STAGE_DIR / dst_name)
 
     metadata = {
-        "title": "BolPay-IN: Hinglish UPI & Voice-Commerce Parser Dataset",
+        "title": "BolPay-IN: Hinglish UPI & Voice-Commerce",
         "id": f"{username}/{slug}",
         "licenses": [{"name": "apache-2.0"}],
         "subtitle": "Disjoint SFT + DPO + Adversarial dataset for safe offline Hinglish financial NLU",

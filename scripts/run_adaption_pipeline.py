@@ -121,7 +121,15 @@ def cmd_sft(args: argparse.Namespace) -> None:
         if not dataset_path.exists():
             raise SystemExit(f"Dataset file not found: {dataset_path}")
         print(f"[1/4] Uploading {dataset_path} ...")
-        upload = client.datasets.upload_file(str(dataset_path), name="BolPay-IN SFT Train (6k)")
+        if args.skip_adapt:
+            upload = client.datasets.upload_file(
+                str(dataset_path),
+                name="BolPay-IN Schema-Locked SFT (6k)",
+                processing_mode="raw",
+                column_mapping=column_mapping,
+            )
+        else:
+            upload = client.datasets.upload_file(str(dataset_path), name="BolPay-IN SFT Train (6k)")
         dataset_id = upload.dataset_id
         print(f"      dataset_id = {dataset_id}")
         ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -129,6 +137,11 @@ def cmd_sft(args: argparse.Namespace) -> None:
 
     row_count = _wait_for_row_count(client, dataset_id)
     print(f"      indexed rows = {row_count}")
+
+    if args.skip_adapt:
+        print("      Waiting for raw dataset materialization to finish ...")
+        st = client.datasets.wait_for_completion(dataset_id, timeout=600)
+        print(f"      dataset status = {getattr(st, 'status', st)}")
 
     if args.estimate:
         print("[estimate] Checking Adaptive Data credit estimate (no credits spent) ...")
@@ -227,10 +240,17 @@ def cmd_dpo(args: argparse.Namespace) -> None:
 
     client = _require_client()
     print(f"[1/3] Uploading DPO preference pairs {dataset_path} ...")
-    upload = client.datasets.upload_file(str(dataset_path))
+    upload = client.datasets.upload_file(
+        str(dataset_path),
+        name="BolPay-IN Hard-Negative DPO (3k)",
+        processing_mode="raw",
+        column_mapping=column_mapping,
+    )
     dataset_id = upload.dataset_id
     print(f"      dataset_id = {dataset_id}")
     _wait_for_row_count(client, dataset_id)
+    st = client.datasets.wait_for_completion(dataset_id, timeout=600)
+    print(f"      dataset status = {getattr(st, 'status', st)}")
 
     print("[2/3] Launching AutoScientist (alignment / DPO) ...")
     create_kwargs: dict[str, Any] = {
