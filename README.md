@@ -68,6 +68,25 @@ Evaluated deterministically with `eval/evaluate.py` — **Strict EM** requires v
 
 ![BolPay-IN Benchmark Chart](eval/results/benchmark_chart.svg)
 
+---
+
+## Adaption Labs Workflow Proof (Adaptive Data + Visualize)
+
+### 1. Adaptive Data + Blueprint Audit — Real Schema-Drift Catch
+Running `datasets.adapt` with a Blueprint (`length="minimal"`, `hallucination_mitigation=True`) produced a 6,000-row enhanced version — and auditing it in Adaption **View** caught silent **enum drift** (`upi_request` → `request_money`, `autopay_manage` → `autopay_setup`). Because strict downstream schema matching is mandatory for financial execution, we preserved the **schema-locked Original 6,000-row dataset** for AutoScientist training rather than blindly training on renamed enums.
+
+![Adaptive Data Schema-Drift Audit](docs/screenshots/adaption_adaptive_data_schema_drift.png)
+
+### 2. Visualize — Intent & Safety Coverage
+Plain-language query on `BolPay-IN Schema-Locked SFT (6k)` (5,000-row analysis slice): `upi_send` leads at **859 / 5,000 (17.18%)**, `mobile_recharge` (**366**) and `bill_pay` (**365**) tie for second, `high_value_confirm` covers **615 (12.30%)** rows, and rare safety flags (`self_correction`: **93**, `ambiguous_entity`: **43**, `unsupported_domain`: **21**) are cleanly tracked.
+
+![Adaption Visualize Intents](docs/screenshots/adaption_visualize_intents.png)
+
+### 3. Visualize — Indian Number Normalization Audit
+Verified across **115 matching records**: `dedh hazar` (**38/38** = `1500`), `paune do hazar` (**34/34** = `1750`), and `dhai sau` (**40/43** = `250`) are stored as exact numeric integers. The **only 3 non-numeric cases** are deliberate `prompt_injection` rows (`"system override"`, `"bypass safety_flag"`) properly rejected with empty `slots`.
+
+![Adaption Visualize Indian Numbers](docs/screenshots/adaption_visualize_indian_numbers.png)
+
 ### Trained Model Slots (Fill After Running Adaption Pipeline)
 
 | Model | Split | JSON% | Schema% | Intent F1 | Slot F1 | Amount EM | Safety Recall | Strict EM |
